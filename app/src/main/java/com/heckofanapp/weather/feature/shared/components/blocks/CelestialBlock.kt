@@ -21,7 +21,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -42,10 +41,13 @@ import com.heckofanapp.weather.core.prefs.AppPrefsState
 import com.heckofanapp.weather.core.ui.components.Gap
 import com.heckofanapp.weather.core.ui.components.Symbol
 import com.heckofanapp.weather.core.ui.theme.ShadowElevation
+import com.heckofanapp.weather.core.utils.formatters.safeZoneId
 import com.heckofanapp.weather.core.utils.formatters.to12HourTimeString
 import com.heckofanapp.weather.core.utils.formatters.to24HourTimeString
 import com.heckofanapp.weather.core.utils.weather.cache.isWeatherDailyDomainSafe
 import kotlinx.coroutines.delay
+import java.time.Instant
+import java.time.ZonedDateTime
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
@@ -93,6 +95,14 @@ internal fun CelestialBlock(
             value = System.currentTimeMillis()
         }
     }
+    val timeNowPlusDay = ZonedDateTime
+        .ofInstant(
+            Instant.ofEpochMilli(timeNow),
+            safeZoneId(weather.location.timezone),
+        )
+        .plusDays(index.toLong())
+        .toInstant()
+        .toEpochMilli()
     val timeRise =
         when (type) {
             CelestialType.Moon -> daily.moonrise
@@ -134,11 +144,7 @@ internal fun CelestialBlock(
             )
 
             Canvas(
-                modifier = Modifier
-                    .alpha(
-                        alpha = if (index == 0) 1.00f else 0.00f,
-                    )
-                    .fillMaxSize(),
+                modifier = Modifier.fillMaxSize(),
             ) {
                 val sizeHeight = size.height
                 val sizeIcon = 64.00f
@@ -183,7 +189,7 @@ internal fun CelestialBlock(
                     pathMeasure = pathMeasure,
                     sizeIcon = sizeIcon,
                     sizeStroke = sizeStroke,
-                    timeNow = timeNow,
+                    timeNow = timeNowPlusDay,
                 )
 
                 translate(
