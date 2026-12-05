@@ -25,9 +25,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeParseException
 import kotlin.math.roundToInt
 
-// Snow comes back as liquid water equivalent.  Standard 10:1 ratio turns it into depth.
-private const val SNOW_TO_LIQUID_WATER_RATIO = 10.00
-
 /**
  * Daily gives no whole day pressure, dew point, or visibility; only two 12 hour halves.
  * So, these are folded out of hourly list that was already fetched rather than costing
@@ -106,10 +103,10 @@ private fun GooglePrecipitationJson?.toRainMillimeters(): Double {
 }
 
 private fun GooglePrecipitationJson?.toSnowfallCentimeters(): Double? {
-    val liquid = this?.snowQpf?.quantity ?: return null
+    val depth = this?.snowQpf?.quantity ?: return null
 
     return PrecipitationUnit.MM.convert(
-        from = liquid * SNOW_TO_LIQUID_WATER_RATIO,
+        from = depth,
         to = PrecipitationUnit.CM,
     )
 }
