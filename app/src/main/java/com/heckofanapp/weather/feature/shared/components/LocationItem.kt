@@ -214,6 +214,10 @@ private fun LocationTitle(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
+            modifier = Modifier.weight(
+                fill = false,
+                weight = 1.00f,
+            ),
             color = contentColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
