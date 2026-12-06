@@ -130,11 +130,7 @@ internal fun CelestialBlock(
                 .fillMaxSize(),
         ) {
             Image(
-                modifier = Modifier
-                    .align(
-                        alignment = Alignment.BottomCenter,
-                    )
-                    .matchParentSize(),
+                modifier = Modifier.matchParentSize(),
                 alignment = Alignment.BottomCenter,
                 colorFilter = ColorFilter.tint(
                     color = MaterialTheme.colorScheme.tertiaryContainer,
