@@ -149,6 +149,8 @@ fun LocationItem(
                 ) { desc ->
                     Text(
                         color = colorSupporting,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         text = desc,
                     )
                 }
